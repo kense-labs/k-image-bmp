@@ -1,0 +1,8 @@
+{
+  "scope": "纯 K BMP/DIB 位图头解析器，校验 BM 签名、40 字节 DIB 头、支持自顶向下负高度与 1/4/8/24/32 bpp，并计算 4 字节对齐行步长。",
+  "domain": "宽度、正负高度、位深 bpp 与像素区长度共 32 组 BMP 边界验证。",
+  "mutant": [
+    "    if pixel_offset < 54 || pixel_offset + needed > data.len {",
+    "    if pixel_offset < 54 || pixel_offset + needed > data.len + 64 {"
+  ]
+}
