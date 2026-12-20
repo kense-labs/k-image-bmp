@@ -1,4 +1,4 @@
-namespace core;
+namespace image_bmp_core;
 
 import std;
 
