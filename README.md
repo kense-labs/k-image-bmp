@@ -1,6 +1,6 @@
 # k-image-bmp
 
-K1406 · 位图格式 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1406 · 位图格式 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 纯 K BMP/DIB 位图头解析器，校验 BM 签名、40 字节 DIB 头、支持自顶向下负高度与 1/4/8/24/32 bpp，并计算 4 字节对齐行步长。
 
@@ -11,7 +11,7 @@ K1406 · 位图格式 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import image_bmp;`：
 
 ```sh
-k add kense-labs/k-image-bmp --version "^0.1.0"
+k add kense-labs/k-image-bmp --version "^0.1.1"
 k lock
 k audit
 ```
