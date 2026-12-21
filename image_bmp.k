@@ -14,7 +14,7 @@ struct BitmapInfo {
     pixel_bytes: i64  = 0,
 }
 
-fn bmp_diagnostic(rc: i64) -> const u8[:] {
+inline fn bmp_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_bmp_signature"; }
     if rc == 2 { return "invalid_dib_header"; }
@@ -23,11 +23,11 @@ fn bmp_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_error";
 }
 
-fn make_bmp_fixture(width: i64, height: i64, bpp: i64, truncate_pixels: bool) -> u8[>..] {
+inline fn make_bmp_fixture(width: i64, height: i64, bpp: i64, truncate_pixels: bool) -> u8[>..] {
     return image_bmp_core::make_bmp(width, height, bpp, truncate_pixels);
 }
 
-fn read_bitmap(data: const u8[:]) -> BitmapInfo {
+inline fn read_bitmap(data: const u8[:]) -> BitmapInfo {
     if data.len < 54 || data[0] != 66 || data[1] != 77 {
         return BitmapInfo { ok: false, rc: 1, .. };
     }

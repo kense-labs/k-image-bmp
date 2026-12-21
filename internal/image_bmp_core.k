@@ -2,15 +2,15 @@ namespace image_bmp_core;
 
 import std;
 
-fn u16_le(b: const u8[:], off: i64) -> i64 {
-    return (b[off] as i64) + (b[off + 1] as i64) * 256;
+inline fn u16_le(b: const u8[:], off: i64) -> i64 {
+    let i0 = off; let i1 = off + 1; let b0: i64 = if i0 >= 0 && i0 < b.len { b[i0] } else { 0 }; let b1: i64 = if i1 >= 0 && i1 < b.len { b[i1] } else { 0 }; return b0 | (b1 << 8);
 }
 
-fn u32_le(b: const u8[:], off: i64) -> i64 {
-    return (b[off] as i64) + (b[off + 1] as i64) * 256 + (b[off + 2] as i64) * 65536 + (b[off + 3] as i64) * 16777216;
+inline fn u32_le(b: const u8[:], off: i64) -> i64 {
+    let i0 = off; let i1 = off + 1; let i2 = off + 2; let i3 = off + 3; let b0: i64 = if i0 >= 0 && i0 < b.len { b[i0] } else { 0 }; let b1: i64 = if i1 >= 0 && i1 < b.len { b[i1] } else { 0 }; let b2: i64 = if i2 >= 0 && i2 < b.len { b[i2] } else { 0 }; let b3: i64 = if i3 >= 0 && i3 < b.len { b[i3] } else { 0 }; return b0 | (b1 << 8) | (b2 << 16) | (b3 << 24);
 }
 
-fn i32_le(b: const u8[:], off: i64) -> i64 {
+inline fn i32_le(b: const u8[:], off: i64) -> i64 {
     let u = u32_le(b, off);
     if u >= 2147483648 {
         return u - 4294967296;
@@ -18,28 +18,28 @@ fn i32_le(b: const u8[:], off: i64) -> i64 {
     return u;
 }
 
-fn push_u16_le(out: u8[>..]&, v: i64) {
-    out.push((v % 256) as u8);
-    out.push(((v / 256) % 256) as u8);
+inline fn push_u16_le(out: u8[>..]&, v: i64) {
+    out.push((v & 255) as u8);
+    out.push(((v >> 8) & 255) as u8);
 }
 
-fn push_u32_le(out: u8[>..]&, v: i64) {
+inline fn push_u32_le(out: u8[>..]&, v: i64) {
     let u = if v < 0 { v + 4294967296 } else { v };
-    out.push((u % 256) as u8);
-    out.push(((u / 256) % 256) as u8);
-    out.push(((u / 65536) % 256) as u8);
-    out.push(((u / 16777216) % 256) as u8);
+    out.push((u & 255) as u8);
+    out.push(((u >> 8) & 255) as u8);
+    out.push(((u >> 16) & 255) as u8);
+    out.push(((u >> 24) & 255) as u8);
 }
 
-fn row_stride(width: i64, bpp: i64) -> i64 {
-    return ((width * bpp + 31) / 32) * 4;
+inline fn row_stride(width: i64, bpp: i64) -> i64 {
+    return ((width * bpp + 31) >> 5) << 2;
 }
 
-fn valid_bpp(bpp: i64) -> bool {
+inline fn valid_bpp(bpp: i64) -> bool {
     return bpp == 1 || bpp == 4 || bpp == 8 || bpp == 24 || bpp == 32;
 }
 
-fn make_bmp(width: i64, height: i64, bpp: i64, truncate_pixels: bool) -> u8[>..] {
+inline fn make_bmp(width: i64, height: i64, bpp: i64, truncate_pixels: bool) -> u8[>..] {
     let ah = if height < 0 { -height } else { height };
     let stride = row_stride(if width > 0 { width } else { 1 }, if bpp > 0 { bpp } else { 24 });
     let pix_bytes = stride * (if ah > 0 { ah } else { 1 });
